@@ -1,34 +1,28 @@
 # Joshua Pili
 
-**AI Automation & Full-Stack Systems Engineer** · Manila, Philippines (UTC+8 | Daily US Eastern / UK GMT Overlap)
+**Senior Full-Stack & AI Systems Engineer** · Manila, Philippines (UTC+8)  
+Dual EU (Spanish) & Filipino Citizen · Independent B2B Contractor · Daily US EST (`08:00–12:00`), UK GMT (`09:00–16:00`) & EU CET (`08:00–17:00`) Overlap
 
-B.S. Computer Science (8+ years production). I build reliable AI agents, structured webhook and workflow automations, B2B internal tools/ERPs, and edge web systems with deterministic fallbacks, automated QA, and clean handoff documentation. *(Most client ERP and integration repositories are private under NDA; live interactive demos and clean-room reference architectures are linked below.)*
+B.S. Computer Science (8+ years production). I build reliable AI agents, idempotent webhook and payment pipelines, B2B internal tools/ERPs, and edge web systems with deterministic guardrails, automated tests, and clean handoff documentation. *(Client ERP and integration repositories are private under NDA; live zero-login interactive demos and clean-room reference architectures are linked below.)*
+
+**Portfolio:** [jpili.github.io](https://jpili.github.io) · **Resume (1-Page PDF):** [View PDF](https://drive.google.com/file/d/1DykXKI2p1Zt-04tCyEcYcCYfjgIcN1PG/view) · **LinkedIn:** [linkedin.com/in/joshua-pili](https://www.linkedin.com/in/joshua-pili) · **Email:** `joshua@statutorytelemetry.com`
 
 ---
 
-### Live Zero-Login Interactive Demos
+### Live Zero-Login Interactive Demos & Reference Code
 
-| System | What It Demonstrates | Live Preview |
+| System | What It Demonstrates | Live Demo / Repo |
 | :--- | :--- | :--- |
-| **Northwind AI Support & Triage Agent** | Live `gemini-3.6-flash` Cloudflare Worker with automatic `gemini-2.5-flash-lite` failover, grounded order/SKU retrieval, prompt-injection guardrails, and n8n/Make/Shopify webhook JSON output ([source code](https://github.com/JPili/ecom-ai-triage-agent)) | [Launch Live Demo](https://ecom-ai-triage-demo.statutorytelemetry.workers.dev) |
-| **Crestline Commercial OS** | High-density 5-phase B2B commercial financing intelligence UI built for 100+ user teams with role permission gates, Field Diff / Raw JSON inspection, and explainable score composition | [Launch UI Preview](https://storage.googleapis.com/c9x4-statutory-media/demos/cre-intelligence-ui-preview.html) |
-| **LedgerCore B2B ERP Mirror** | Brand-scrubbed 6-module Order-to-Cash distribution and billing ERP mirror from a live `$805K+/yr`, `4,200+`-order deployment (RBAC, SI/CR serial control, PDC clearing, CSV/PDF exports) | [Launch ERP Demo](https://storage.googleapis.com/c9x4-statutory-media/demos/ledgercore-erp-anonymized.html) |
-| **Systems & Deliverability Overview** | Live SPF/DKIM/DMARC/MTA-STS edge diagnostic portal (`91/91` automated unit, integration, and Playwright E2E checks) and engineering portfolio overview | [Open Overview](https://statutorytelemetry.com/overview) |
+| **Meridian AI Lead Ops** | Multi-channel Voice/Web/SMS AI qualification on Cloudflare Workers with server-enforced TCPA opt-out & prompt-injection guardrails, verified-vs-inferred fact split, and CRM webhook JSON | [Live Demo](https://ai-lead-ops-demo.statutorytelemetry.workers.dev) · [Source](https://github.com/JPili/ai-lead-ops-agent) |
+| **Northwind AI Triage Agent** | Live `gemini-3.6-flash` Cloudflare Worker with automatic `2.5-flash-lite` failover, grounded order/SKU retrieval, strict JSON `responseSchema`, Cache API edge rate limiting, and injection smoke tests | [Live Demo](https://ecom-ai-triage-demo.statutorytelemetry.workers.dev) · [Source](https://github.com/JPili/ecom-ai-triage-agent) |
+| **Idempotent Webhook Ledger (Python 3)** | Raw-body constant-time `HMAC-SHA256` verification, transactional `UNIQUE(event_id)` idempotency, finalized-event allowlists, integer-cent balance invariants, and uncertain-write reconciliation | [Python Repo](https://github.com/JPili/idempotent-webhook-ledger) |
+| **Crestline 5-Phase B2B UI** | High-density enterprise operational UI built for `100+` user teams with RBAC toggles, Field Diff / Raw JSON inspection, explainable score meters, and permission gating | [Live UI](https://jpili.github.io/demos/cre-intelligence-ui-preview.html) |
+| **LedgerCore B2B ERP Mirror** | Brand-scrubbed 6-module Order-to-Cash distribution and billing ERP mirror from a live `$805K+/yr`, `4,200+`-order deployment (serial locks, 30/60/90 aging, 4-role RBAC, CSV/PDF exports) | [Live ERP](https://jpili.github.io/demos/ledgercore-erp-anonymized.html) |
 
 ---
 
 ### Core Stack
 
-- **AI & Workflow Automation:** Claude, Gemini & OpenAI APIs, Structured JSON Tool Calling, Custom MCP Tools, n8n, Make, Zapier, Idempotent Webhook Pipelines, Retry/Backoff Queues
-- **Full-Stack & Edge:** Python 3, TypeScript, Next.js, React, Node.js, PHP 8.3, Cloudflare Workers, Supabase (PostgreSQL, Auth, RLS), MySQL/MariaDB, Stripe (Checkout, Webhooks, Billing)
-- **E-Commerce & Deliverability:** Shopify, WooCommerce/WordPress, Klaviyo, Google Workspace, Microsoft 365, SPF/DKIM/DMARC/MTA-STS, Resend, SendGrid, Amazon SES
-- **Testing & Infrastructure:** Playwright E2E, Pytest, GitHub Actions CI, Docker, Google Cloud Platform, Linux/systemd
-
----
-
-### Contact & Links
-
-- **Email:** `joshua@statutorytelemetry.com`
-- **Resume (1-Page PDF):** [View PDF](https://drive.google.com/file/d/1DykXKI2p1Zt-04tCyEcYcCYfjgIcN1PG/view?usp=drivesdk)
-- **LinkedIn:** [linkedin.com/in/joshua-pili](https://www.linkedin.com/in/joshua-pili)
-- **Overview:** [statutorytelemetry.com/overview](https://statutorytelemetry.com/overview)
+- **AI Agents & Automation:** Claude, Gemini & OpenAI APIs, Structured JSON Tool Calling, Custom MCP Tools, Guardrails & Smoke Evals, n8n, Make, Zapier, Idempotent Webhooks, Retry/Backoff Queues
+- **Full-Stack & Backend:** Python 3 (`Pydantic`, `WebSockets`, `httpx`, `Pytest`), TypeScript, JavaScript (`Node.js`), Next.js, React, PHP 8.3, Cloudflare Workers & KV, Supabase (`PostgreSQL`, `Auth`, `RLS`), MySQL, Stripe, Shopify, WooCommerce
+- **Testing & Infrastructure:** Playwright Chromium E2E, Pytest, GitHub Actions CI/CD, Docker, GCP, Linux/systemd, Email Auth (`SPF`, `DKIM`, `DMARC`, `MTA-STS`)
