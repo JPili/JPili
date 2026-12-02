@@ -3,7 +3,7 @@
 **Senior Full-Stack & AI Systems Engineer** · Manila, Philippines (UTC+8)  
 Dual EU (Spanish) & Filipino Citizen · Independent B2B Contractor · Daily US EST (`08:00–12:00`), UK GMT (`09:00–16:00`) & EU CET (`08:00–17:00`) Overlap
 
-B.S. Computer Science (8+ years production). I build reliable AI agents, idempotent webhook and payment pipelines, B2B internal tools/ERPs, and edge web systems with deterministic guardrails, automated tests, and clean handoff documentation. *(Client ERP and integration repositories are private under NDA; live zero-login interactive demos and clean-room reference architectures are linked below.)*
+Senior Full-Stack & AI Systems Engineer (8+ years production). I build reliable AI agents, idempotent webhook and payment pipelines, B2B internal tools/ERPs, and edge web systems with deterministic guardrails, automated tests, and clean handoff documentation. *(Client ERP and integration repositories are private under NDA; live zero-login interactive demos and clean-room reference architectures are linked below.)*
 
 **Portfolio:** [jpili.github.io](https://jpili.github.io) · **Resume (1-Page PDF):** [View PDF](https://drive.google.com/file/d/1DykXKI2p1Zt-04tCyEcYcCYfjgIcN1PG/view) · **LinkedIn:** [linkedin.com/in/joshua-pili](https://www.linkedin.com/in/joshua-pili) · **Email:** `joshua@statutorytelemetry.com`
 
