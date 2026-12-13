@@ -1,6 +1,6 @@
 # Joshua Pili
 
-**Full-Stack & Systems Engineer (8+ yrs)** · Applied AI Guardrails, Idempotent Webhooks, B2B ERPs & Edge Systems
+**Full-Stack & Systems Engineer** · Applied AI Guardrails, Idempotent Webhooks, B2B ERPs & Edge Systems
 
 Manila, Philippines (UTC+8 · EU & PH citizen) · Open to **full-time remote / salaried EOR roles** and **remote B2B engagements** · Daily live overlap with **APAC (UTC+8)**, **US EST (08:00-12:00)**, **UK GMT (09:00-16:00)**, and **EU CET (08:00-17:00)**.
 
@@ -31,11 +31,11 @@ Deployed Cloudflare Workers sandboxes run on synthetic fixtures with determinist
 
 Client codebases stay private under NDA; these write-ups document real production constraints, bugs, and trade-offs.
 
-- **Wholesale Order-to-Cash ERP** (`Jan 2024 - Nov 2026` · PHP 8.3, MySQL, JS, Microsoft Graph): 17-module ERP (~$805K+ USD/yr, 4,200+ orders/yr, 1,350+ commits) with supplier-scoped SI/CR/DR serials, Date Order SOA aging with PDCs, chunked Graph sync, and keyset streaming backups. [Engineering Note][note-erp] · [Anonymized UI Mirror][demo-erp]
+- **B2B Order-to-Cash ERP** (`Jul 2025 - Nov 2026` · PHP 8.3, MySQL, JS, Microsoft Graph): 17-module ERP (1,350+ commits) with supplier-scoped SI/CR/DR serials, Date Order SOA aging with PDCs, chunked Graph sync, and keyset streaming backups. [Engineering Note][note-erp] · [Anonymized UI Mirror][demo-erp]
 
-- **Real-Time Python Streaming Client** (`2025 - Present` · Python 3, `asyncio`, `httpx`, Gemini Live API): Dual-channel 16 kHz PipeWire PCM audio and change-gated screen client with bounded drop-oldest queues, RMS hybrid VAD, session resumption, dual-model failover, and 13 Pytest modules. [Engineering Note][note-stream]
+- **Real-Time Python Streaming Client** (`Nov 2026 - Present` · Python 3, `asyncio`, `httpx`, Gemini Live API): Dual-channel 16 kHz PipeWire PCM audio and change-gated screen client with bounded drop-oldest queues, RMS hybrid VAD, session resumption, dual-model failover, and 13 Pytest modules. [Engineering Note][note-stream]
 
-- **Edge DNS & Email Auth Diagnostics** (`2025 - Present` · Cloudflare Workers, JS, DoH, Playwright): Wave-batched recursive DoH worker (300s edge cache) checking SPF lookup budgets, MX, DMARC alignment, and MTA-STS across 44 sender platforms with host isolation and Playwright-gated CI/CD. [Engineering Note][note-dns]
+- **Edge DNS & Email Auth Diagnostics** (`Nov 2026 - Present` · Cloudflare Workers, JS, DoH, Playwright): Wave-batched recursive DoH worker (300s edge cache) checking SPF lookup budgets, MX, DMARC alignment, and MTA-STS across 44 sender platforms with host isolation and Playwright-gated CI/CD. [Engineering Note][note-dns]
 
 ## Core Stack
 
