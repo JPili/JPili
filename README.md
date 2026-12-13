@@ -22,7 +22,10 @@ Deployed Cloudflare Workers sandboxes run on synthetic fixtures with determinist
 ## Open-Source Contributions
 
 - **Merged:** [tensorpass/aiconnect#7][pr-aiconnect] - PHP 8.3 / WordPress MCP HTML-to-text block-tag spacing fix, verified with 12 PHP unit tests.
-- **Open (under review):** [open-finance-ai/financy#55][pr-financy] (optional `idempotencyKey` support and header validation on local MCP draft tools) and [crawl4ai-cloud/crawl4ai-sdk#13][pr-crawl4ai] (optional `Idempotency-Key` header on `POST /tools/batch`).
+- **Open (under review):**
+  - [taskdeskdev/taskdesk#2530][pr-taskdesk] - Node.js Gmail RFC 2047 address-header parsing and outgoing MIME encoding for commas in encoded sender names (`kit/lib/inboxsync.mjs`).
+  - [open-finance-ai/financy#55][pr-financy] - Optional `idempotencyKey` support and header validation on local MCP draft tools.
+  - [crawl4ai-cloud/crawl4ai-sdk#13][pr-crawl4ai] - Optional `Idempotency-Key` header on `POST /tools/batch`.
 
 ## Production Systems & Engineering Notes
 
@@ -65,6 +68,7 @@ Client codebases stay private under NDA; these write-ups document real productio
 [ci-triage]: https://github.com/JPili/ecom-ai-triage-agent/actions/workflows/ci.yml
 
 [pr-aiconnect]: https://github.com/tensorpass/aiconnect/pull/7
+[pr-taskdesk]: https://github.com/taskdeskdev/taskdesk/pull/2530
 [pr-financy]: https://github.com/open-finance-ai/financy/pull/55
 [pr-crawl4ai]: https://github.com/crawl4ai-cloud/crawl4ai-sdk/pull/13
 
