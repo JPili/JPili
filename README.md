@@ -2,7 +2,7 @@
 
 **Full-Stack & Systems Engineer** · Sole production owner of a 17-module B2B Order-to-Cash ERP (1,350+ commits), plus CI-verified AI guardrails, idempotent Python webhooks, real-time streaming tooling, and merged OSS.
 
-Manila, Philippines (UTC+8 · EU/EEA & PH citizen) · Open to **remote FT / salaried EOR** and **B2B** · Overlap: **APAC (UTC+8)**, **EU CET (08:00-17:00)**, **UK GMT (09:00-16:00)**, **US EST (08:00-12:00)**.
+Manila, Philippines (UTC+8 · EU/EEA & PH citizen) · Open to **Full-Time Remote, Salaried EOR & B2B** · Overlap: **APAC (UTC+8)**, **EU CET (08:00-17:00)**, **UK GMT (09:00-16:00)**, **US EST (08:00-12:00)**.
 
 [Portfolio & Notes][portfolio] · [Resume (Web)][resume] · [1-Page PDF][resume-pdf] · [LinkedIn][linkedin] · [joshua@statutorytelemetry.com](mailto:joshua@statutorytelemetry.com)
 
@@ -25,7 +25,7 @@ Workers sandboxes run on synthetic fixtures; the Python ledger is clean-room std
 - **Open (under review):**
   - [taskdeskdev/taskdesk#2530][pr-taskdesk] - Node.js Gmail RFC 2047 address-header parsing and display-name quoting for commas in encoded sender names (`kit/lib/inboxsync.mjs`).
   - [open-finance-ai/financy#55][pr-financy] - Optional `idempotencyKey` support and header validation on local MCP draft tools.
-  - [crawl4ai-cloud/crawl4ai-sdk#13][pr-crawl4ai] - Optional `Idempotency-Key` header on `POST /tools/batch`.
+  - [crawl4ai-cloud/crawl4ai-sdk#13][pr-crawl4ai] - Optional `Idempotency-Key` header support on `POST /tools/batch`.
 
 ## Production Systems & Engineering Notes
 
