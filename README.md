@@ -1,6 +1,6 @@
 # Joshua Pili
 
-**Full-Stack & Systems Engineer** · Sole production owner of a 17-module B2B Order-to-Cash ERP (1,350+ commits), plus CI-verified AI guardrails, idempotent Python webhooks, real-time streaming tooling, and merged OSS.
+**Full-Stack, Distributed Systems & Applied AI Engineer** · Built a live three-repository distributed systems suite in Go, Rust, TypeScript, and Python (`ActGuard`, `VeriLedger`, `ActGuard-Infra-Chaos`), owned a 17-module production B2B Order-to-Cash ERP (1,350+ commits), and shipped CI-verified edge sandboxes and merged OSS.
 
 Manila, Philippines (UTC+8 · EU/EEA & PH citizen) · Open to **Full-Time Remote, Salaried EOR & B2B** · Overlap: **APAC (UTC+8)**, **EU CET (08:00-17:00)**, **UK GMT (09:00-16:00)**, **US EST (08:00-12:00)**.
 
@@ -10,10 +10,13 @@ Manila, Philippines (UTC+8 · EU/EEA & PH citizen) · Open to **Full-Time Remote
 
 ## Flagship Public Repositories
 
-Workers sandboxes run on synthetic fixtures; the Python ledger is clean-room stdlib code.
+Live consoles run on synthetic zero-PII fixtures behind Cloudflare Workers; Kubernetes (`kind` pod-kill), OpenTofu (`tofu test` / `tflint` / `checkov`), and `k6` suites are CI/IaC-verified in GitHub Actions; the Python webhook ledger is clean-room stdlib code.
 
 | Repository | Stack | What It Proves | Live / Note |
 | :--- | :--- | :--- | :--- |
+| **[actguard][repo-actguard]**<br>[![CI][badge-actguard]][ci-actguard] | Go 1.27, PG 16, TS 5.7, Next.js 15, MCP, Workers, OTel | Fail-closed AI action control plane: `ON CONFLICT` idempotency, `SKIP LOCKED` lease fencing, crash quarantine, SQL four-eyes RBAC, MCP smuggling guard, test-mode Stripe HMAC (+/-300s), OIDC JWKS, 50x PG16 `-race` / Vitest / Playwright (5/5 CI) | [Console][demo-actguard] |
+| **[veriledger][repo-veriledger]**<br>[![CI][badge-veriledger]][ci-veriledger] | Rust (musl), Tonic gRPC, Axum, PG 16, Kafka, Next.js 15 | Static-musl (<25 MB distroless) checked `i64` double-entry + SHA-256 Merkle chain (10k-case Proptest), Kafka/Redpanda outbox, Peppol/EU ViDA/JP-PINT XML validator (`27.9 us` append, `7.53 ms` 1k-verify, `459.9 req/s`, `12.3 ms` p50, `11.2-20.3 MB` RSS; 3/3 CI) | [Console][demo-veriledger] |
+| **[actguard-infra-chaos][repo-chaos]**<br>[![CI][badge-chaos]][ci-chaos] | Python 3.12 FastAPI, Docker, Helm v3, OpenTofu, k6, Next.js 15 | Exogenous chaos engine (pure-HTTP OTLP), multi-target Docker build (3-process `512 MB` Render image & `512 MB` / `0.1` vCPU CI soak), W3C Trace Waterfall UI, CI/IaC-verified 3-node `kind` pod-kill chaos & GCP/AWS OpenTofu modules (8/8 CI) | [Console][demo-chaos] |
 | **[ecom-agent-orchestrator][repo-orch]**<br>[![CI][badge-orch]][ci-orch] | Workers, JS, Gemini | Post-LLM allowlist, single-use `HMAC-SHA256` write approvals, HTTP 429 retry backoff, 35/35 smoke checks | [Sandbox][demo-orch] |
 | **[idempotent-webhook-ledger][repo-wh]**<br>[![Python CI][badge-wh]][ci-wh] | Python 3, SQLite | Raw-body `HMAC-SHA256` + replay window, `UNIQUE(event_id)` dedup, integer-cent ledger, timeout recovery, 24/24 CI tests | [Note][note-wh] |
 | **[ai-lead-ops-agent][repo-lead]**<br>[![CI][badge-lead]][ci-lead] | Workers, JS, Gemini | Pre-LLM TCPA opt-out & prompt-injection gate, automatic model failover, verified-vs-inferred facts, 9/9 tests | [Demo][demo-lead] |
@@ -36,18 +39,33 @@ Client repos stay private for confidentiality; these write-ups cover real produc
 
 - **Real-Time Python Streaming Client** (`Nov 2026 - Present` · Python 3, `asyncio`, `httpx`, Gemini Live): Dual-channel 16 kHz PipeWire PCM audio and change-gated screen client with bounded drop-oldest queues, RMS hybrid VAD, session resumption, dual-model failover, and 13 Pytest modules. [Engineering Note][note-stream]
 
-- **Edge DNS & Email Auth Diagnostics** (`Nov 2026 - Present` · Cloudflare Workers, JS, DoH, Playwright): Wave-batched recursive DoH worker (300s cache) checking SPF budgets, MX, DMARC alignment, and MTA-STS across 44 sender platforms with host isolation and 3-tier Playwright CI (94/94 tests). [Engineering Note][note-dns]
+- **Edge DNS & Email Auth Diagnostics** (`Nov 2026 - Present` · Cloudflare Workers, JS, DoH, Playwright): Wave-batched recursive DoH worker (300s cache) checking SPF budgets, MX, DMARC alignment, and MTA-STS across 44 sender platforms with host isolation and 3-tier Playwright CI (71/71 local + 4/4 live E2E). [Engineering Note][note-dns]
 
 ## Core Stack
 
-- **Applied AI & Guardrails:** Gemini API (Live & Flash failover), structured JSON tool calling, MCP integrations, single-use `HMAC-SHA256` approval flows, server-side permission guardrails, reversible audit logs & smoke evals
-- **Backend, Data & Security:** Python 3 (`asyncio`, `httpx`, `Pytest`), JavaScript (Node.js), PHP 8.3, WordPress, MySQL/MariaDB, SQLite, idempotent payment webhooks, Microsoft Graph API, RBAC / CSRF & OAuth 2.0
-- **Edge, Web & Testing:** Cloudflare Workers & KV, DNS-over-HTTPS, email auth (SPF, DKIM, DMARC, MTA-STS), HTML5/CSS3, Linux/Bash/SSH, GitHub Actions CI, PHPUnit, Jest, Playwright E2E
+- **Languages, APIs & Applied AI:** Go 1.27 (`ConnectRPC`, `pgx/v5`), Rust (`Axum`, `Tonic` HTTP/2 gRPC), TypeScript 5.7 / JavaScript (Node.js, Next.js 15, React 19), Python 3.12 (`FastAPI`, `Pydantic v2`, `asyncio`, `httpx`), PHP 8.3, WordPress, Gemini API (Live & Flash failover), Model Context Protocol (MCP), single-use `HMAC-SHA256` approval flows
+- **Data, Messaging & Observability:** PostgreSQL 16 / Neon (`ON CONFLICT`, `SKIP LOCKED`, SQL four-eyes RBAC), MySQL / MariaDB, SQLite, Apache Kafka / Redpanda (`rskafka`, Karapace, transactional outbox), SHA-256 Merkle audit ledgers, Peppol BIS 3.0 / EU ViDA / JP-PINT validation, OpenTelemetry (pure-HTTP OTLP, W3C Trace Waterfall)
+- **Cloud, IaC, Security & QA:** Docker (distroless & consolidated images), Kubernetes (Helm v3, 3-node `kind` chaos CI), OpenTofu 1.8+ / Terraform (GCP Cloud Run & AWS IaC), Cloudflare Workers & Durable Objects, GitHub Actions CI, OAuth 2.0 / OIDC JWKS, test-mode Stripe HMAC webhooks, Microsoft Graph API, Playwright, Vitest, Pytest, Proptest, k6, PHPUnit, Jest
 
 [portfolio]: https://jpili.github.io/
 [resume]: https://jpili.github.io/resume.html
 [resume-pdf]: https://jpili.github.io/Joshua_Pili_Resume.pdf
 [linkedin]: https://www.linkedin.com/in/joshua-pili
+
+[repo-actguard]: https://github.com/JPili/actguard
+[demo-actguard]: https://actguard-console.basespan.workers.dev
+[badge-actguard]: https://github.com/JPili/actguard/actions/workflows/ci.yml/badge.svg
+[ci-actguard]: https://github.com/JPili/actguard/actions/workflows/ci.yml
+
+[repo-veriledger]: https://github.com/JPili/veriledger
+[demo-veriledger]: https://veriledger-edge.basespan.workers.dev
+[badge-veriledger]: https://github.com/JPili/veriledger/actions/workflows/ci.yml/badge.svg
+[ci-veriledger]: https://github.com/JPili/veriledger/actions/workflows/ci.yml
+
+[repo-chaos]: https://github.com/JPili/actguard-infra-chaos
+[demo-chaos]: https://actguard-infra-chaos-edge.basespan.workers.dev
+[badge-chaos]: https://github.com/JPili/actguard-infra-chaos/actions/workflows/ci.yml/badge.svg
+[ci-chaos]: https://github.com/JPili/actguard-infra-chaos/actions/workflows/ci.yml
 
 [repo-orch]: https://github.com/JPili/ecom-agent-orchestrator
 [demo-orch]: https://ecom-agent-orchestrator-demo.statutorytelemetry.workers.dev
