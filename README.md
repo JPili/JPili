@@ -25,7 +25,7 @@ Workers sandboxes run on synthetic fixtures; the Python webhook ledger is clean-
 | Repository | Stack | What It Proves | Live / Note |
 | :--- | :--- | :--- | :--- |
 | **[ecom-agent-orchestrator][repo-orch]**<br>[![CI][badge-orch]][ci-orch] | Workers, JS, Gemini | Post-LLM allowlist, single-use `HMAC-SHA256` write approvals, HTTP 429 retry backoff, 35/35 smoke checks | [Sandbox][demo-orch] |
-| **[idempotent-webhook-ledger][repo-wh]**<br>[![Python CI][badge-wh]][ci-wh] | Python 3, SQLite | Raw-body `HMAC-SHA256` + replay window, `UNIQUE(event_id)` dedup, integer-cent ledger, timeout recovery, 24/24 CI tests | [Note][note-wh] |
+| **[idempotent-webhook-ledger][repo-wh]**<br>[![CI][badge-wh]][ci-wh] | Python 3, SQLite | Raw-body `HMAC-SHA256` + replay window, `UNIQUE(event_id)` dedup, integer-cent ledger, timeout recovery, 24/24 CI tests | [Note][note-wh] |
 | **[ai-lead-ops-agent][repo-lead]**<br>[![CI][badge-lead]][ci-lead] | Workers, JS, Gemini | Pre-LLM TCPA opt-out & prompt-injection gate, automatic model failover, verified-vs-inferred facts, 9/9 tests | [Demo][demo-lead] |
 | **[ecom-ai-triage-agent][repo-triage]**<br>[![CI][badge-triage]][ci-triage] | Workers, JS, Gemini | Anti-leakage order grounding, pre/post-LLM policy guards, structured webhook JSON, 11/11 test groups | [Demo][demo-triage] |
 
