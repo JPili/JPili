@@ -14,18 +14,18 @@ Manila, Philippines (UTC+8 · EU/EEA & PH citizen) · Open to **Full-Time Remote
 
 Live zero-login consoles and customer-ops AI sandboxes run on synthetic zero-PII fixtures behind Cloudflare Workers:
 
-| Repository | Stack | Verified Controls | Live / Note |
-| :--- | :--- | :--- | :--- |
-| **[actguard][repo-actguard]**<br>[![CI][badge-actguard]][ci-actguard] | TS 5.7, Next.js 15, Go 1.27, PG 16, Workers | Fail-closed AI/MCP smuggling & test-mode Stripe (`whsec_test_*`, +/-300s) gateway: four-eyes SQL RBAC, `ON CONFLICT` idempotency, `SKIP LOCKED` lease fencing, `NEEDS_RECONCILIATION` quarantine, OIDC JWKS, `@jpili/actguard` SDK/CLI/GH Action (50-goroutine PG 16 `-race`, Vitest, Playwright; 5/5 CI) | [Console][demo-actguard] · [Note][note-suite] |
-| **[ecom-agent-orchestrator][repo-orch]**<br>[![CI][badge-orch]][ci-orch] | Workers, JS, Gemini Flash | Post-LLM allowlists, single-use `HMAC-SHA256` write approvals, HTTP 429 backoff (35/35 smoke checks) | [Sandbox][demo-orch] |
-| **[ai-lead-ops-agent][repo-lead]**<br>[![CI][badge-lead]][ci-lead] | Workers, JS, Gemini Flash | Pre-LLM TCPA opt-out & injection gates, model failover, verified-vs-inferred facts (9/9 test suites) | [Sandbox][demo-lead] |
-| **[ecom-ai-triage-agent][repo-triage]**<br>[![CI][badge-triage]][ci-triage] | Workers, JS, Gemini Flash | Pre-LLM injection refusals, anti-leakage order grounding, post-LLM guards, webhook JSON (11/11 groups) | [Sandbox][demo-triage] |
+| Repository | Stack | Verified Controls |
+| :--- | :--- | :--- |
+| **[actguard][repo-actguard]**<br>[![CI][badge-actguard]][ci-actguard]<br>[Console][demo-actguard] · [Note][note-suite] | TS 5.7, Next.js 15, Go 1.27, PG 16, Workers | Fail-closed AI/MCP smuggling & test-mode Stripe (`whsec_test_*`, +/-300s) gateway: four-eyes SQL RBAC, `ON CONFLICT` idempotency, `SKIP LOCKED` lease fencing, `NEEDS_RECONCILIATION` quarantine, OIDC JWKS, `@jpili/actguard` SDK/CLI/GH Action (50-goroutine PG 16 `-race`, Vitest, Playwright; 5/5 CI) |
+| **[ecom-agent-orchestrator][repo-orch]**<br>[![CI][badge-orch]][ci-orch]<br>[Sandbox][demo-orch] | Workers, JS, Gemini Flash | Post-LLM allowlists, single-use `HMAC-SHA256` write approvals, HTTP 429 backoff (35/35 smoke checks) |
+| **[ai-lead-ops-agent][repo-lead]**<br>[![CI][badge-lead]][ci-lead]<br>[Sandbox][demo-lead] | Workers, JS, Gemini Flash | Pre-LLM TCPA opt-out & injection gates, model failover, verified-vs-inferred facts (9/9 test suites) |
+| **[ecom-ai-triage-agent][repo-triage]**<br>[![CI][badge-triage]][ci-triage]<br>[Sandbox][demo-triage] | Workers, JS, Gemini Flash | Pre-LLM injection refusals, anti-leakage order grounding, post-LLM guards, webhook JSON (11/11 groups) |
 
 ## Open-Source Contributions
 
 - **Merged:**
   - [tensorpass/aiconnect#7][pr-aiconnect] - PHP 8.3 / WordPress MCP HTML-to-text block-tag spacing fix (`plain_text()`, 12 PHP tests).
-  - [taskdeskdev/taskdesk#3158][pr-taskdesk] (co-authored from [#2530][pr-taskdesk-orig]) - Node.js Gmail reply fix keeping commas inside RFC 2047 encoded sender names as one recipient (`kit/lib/inboxsync.mjs`).
+  - [dreamshiftdev/dreamshift#3158][pr-dreamshift] (co-authored from [#2530][pr-dreamshift-orig]) - Node.js Gmail reply fix keeping commas inside RFC 2047 encoded sender names as one recipient (`kit/lib/inboxsync.mjs`).
 - **Open (under review):**
   - [open-finance-ai/financy#55][pr-financy] - Optional `idempotencyKey` support and header validation on local MCP draft tools.
   - [crawl4ai-cloud/crawl4ai-sdk#13][pr-crawl4ai] - Optional `Idempotency-Key` header support on `POST /tools/batch`.
@@ -34,11 +34,11 @@ Live zero-login consoles and customer-ops AI sandboxes run on synthetic zero-PII
 
 Live consoles run on synthetic zero-PII fixtures behind Cloudflare Workers; Kubernetes (`kind` pod-kill), OpenTofu (`tofu test` / `tflint` / `checkov`), and `k6` suites are CI/IaC-verified in GitHub Actions.
 
-| Repository | Stack | Verified Controls | Live / Note |
-| :--- | :--- | :--- | :--- |
-| **[veriledger][repo-veriledger]**<br>[![CI][badge-veriledger]][ci-veriledger] | Rust (musl), Axum, Tonic gRPC, PG 16, Kafka | Checked `i64` double-entry + SHA-256 Merkle chain (10k Proptest), Kafka re-hydrator, synthetic Peppol BIS 3.0 / EU ViDA / JP-PINT checks (Criterion `27.9 us` append, `7.53 ms` 1k-verify; in-memory/mock-Kafka `459.9 req/s`, `12.3 ms` p50, `11.2-20.3 MB` RSS; 3/3 CI) | [Console][demo-veriledger] · [Note][note-suite-vl] |
-| **[actguard-infra-chaos][repo-chaos]**<br>[![CI][badge-chaos]][ci-chaos] | Python 3.12 FastAPI, Next.js 15, Docker, CI/IaC | Non-LLM fault harness (pure-HTTP OTLP), live W3C Trace Waterfall, 512 MB Render image & CI soak, CI/IaC-verified 3-node `kind` Helm v3 pod-kill, GCP/AWS OpenTofu & `k6` (8/8 CI) | [Console][demo-chaos] · [Note][note-suite-chaos] |
-| **[idempotent-webhook-ledger][repo-wh]**<br>[![CI][badge-wh]][ci-wh] | Python 3 stdlib, SQLite | Clean-room payment webhook & integer-cent ledger: raw-body `HMAC-SHA256`, replay windows, `UNIQUE(event_id)` dedup, timeout recovery (24/24 CI, Python 3.10-3.13) | [Note][note-wh] |
+| Repository | Stack | Verified Controls |
+| :--- | :--- | :--- |
+| **[veriledger][repo-veriledger]**<br>[![CI][badge-veriledger]][ci-veriledger]<br>[Console][demo-veriledger] · [Note][note-suite-vl] | Rust (musl), Axum, Tonic gRPC, PG 16, Kafka | Checked `i64` double-entry + SHA-256 Merkle chain (10k Proptest), Kafka re-hydrator, synthetic Peppol BIS 3.0 / EU ViDA / JP-PINT checks (Criterion `27.9 us` append, `7.53 ms` 1k-verify; in-memory/mock-Kafka `459.9 req/s`, `12.3 ms` p50, `11.2-20.3 MB` RSS; 3/3 CI) |
+| **[actguard-infra-chaos][repo-chaos]**<br>[![CI][badge-chaos]][ci-chaos]<br>[Console][demo-chaos] · [Note][note-suite-chaos] | Python 3.12 FastAPI, Next.js 15, Docker, CI/IaC | Non-LLM fault harness (pure-HTTP OTLP), live W3C Trace Waterfall, 512 MB Render image & CI soak, CI/IaC-verified 3-node `kind` Helm v3 pod-kill, GCP/AWS OpenTofu & `k6` (8/8 CI) |
+| **[idempotent-webhook-ledger][repo-wh]**<br>[![CI][badge-wh]][ci-wh]<br>[Note][note-wh] | Python 3 stdlib, SQLite | Clean-room payment webhook & integer-cent ledger: raw-body `HMAC-SHA256`, replay windows, `UNIQUE(event_id)` dedup, timeout recovery (24/24 CI, Python 3.10-3.13) |
 
 - **Real-Time Python Streaming Client** (`Nov 2026 - Present` · Python 3, `asyncio`, `httpx`, Gemini Live): Dual-channel 16 kHz PipeWire audio + change-gated screen client, drop-oldest queues, RMS VAD, session resumption, dual-model failover, 13 Pytest modules. [Note][note-stream]
 
@@ -81,8 +81,8 @@ Live consoles run on synthetic zero-PII fixtures behind Cloudflare Workers; Kube
 [ci-triage]: https://github.com/JPili/ecom-ai-triage-agent/actions/workflows/ci.yml
 
 [pr-aiconnect]: https://github.com/tensorpass/aiconnect/pull/7
-[pr-taskdesk]: https://github.com/taskdeskdev/taskdesk/pull/3158
-[pr-taskdesk-orig]: https://github.com/taskdeskdev/taskdesk/pull/2530
+[pr-dreamshift]: https://github.com/dreamshiftdev/dreamshift/pull/3158
+[pr-dreamshift-orig]: https://github.com/dreamshiftdev/dreamshift/pull/2530
 [pr-financy]: https://github.com/open-finance-ai/financy/pull/55
 [pr-crawl4ai]: https://github.com/crawl4ai-cloud/crawl4ai-sdk/pull/13
 
