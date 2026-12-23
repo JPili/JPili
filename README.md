@@ -2,7 +2,7 @@
 
 **AI Systems, Solutions & Product Deployment Engineer** · Turning operational, compliance, and reconciliation rules into fail-closed production systems verified by automated tests, ledger checks, and reversible rollbacks. Sole owner of a 17-module B2B ERP (1,350+ commits), AI approval gateways, live customer-ops sandboxes, audit ledgers, and merged OSS.
 
-Manila, Philippines (UTC+8 · EU/EEA & PH citizen) · Open to **Full-Time Remote, Salaried EOR & B2B** · Overlap: **APAC (UTC+8)**, **EU CET (08:00-17:00)**, **UK GMT (09:00-16:00)**, **US EST (08:00-12:00)**.
+Manila, Philippines (UTC+8 · EU & PH Citizen · CH FMPA & EU, No Sponsorship) · Open to **Full-Time Remote, Salaried EOR & B2B** · Overlap: **APAC (UTC+8)**, **EU CET (08:00-17:00)**, **UK GMT (09:00-16:00)**, **US EST (08:00-12:00)**.
 
 [Portfolio & Notes][portfolio] · [Resume (Web)][resume] · [1-Page PDF][resume-pdf] · [ERP UI Mirror][demo-erp] · [LinkedIn][linkedin] · [joshua@statutorytelemetry.com](mailto:joshua@statutorytelemetry.com)
 
