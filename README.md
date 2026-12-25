@@ -2,7 +2,7 @@
 
 **AI Systems, Distributed Backend & Product Deployment Engineer** · Building fail-closed AI control planes, formally verified Rust audit ledgers, real-time WebRTC voice telemetry, and production B2B systems backed by signed GCP benchmarks and green CI.
 
-Manila, Philippines (UTC+8) · **Spanish (EU) & PH Citizen** (work-authorized in Switzerland & the EU under FMPA; no sponsorship required) · Open to **Full-Time Remote, Salaried EOR & B2B** · Overlap: **APAC (UTC+8)**, **EU CET (08:00-17:00)**, **UK GMT (09:00-16:00)**, **US EST (08:00-12:00)**.
+Manila, Philippines (UTC+8) · **Spanish (EU) & PH Citizen · Right to work in Switzerland & the EU** · Open to **Full-Time Remote, Salaried EOR & B2B** · Overlap: **APAC (UTC+8)**, **EU CET (08:00-17:00)**, **UK GMT (09:00-16:00)**, **US EST (08:00-12:00)**.
 
 [Portfolio & Notes][portfolio] · [Resume (Web)][resume] · [1-Page PDF][resume-pdf] · [ERP UI Mirror][demo-erp] · [ERP Strangler][demo-strangler] · [LinkedIn][linkedin] · [joshua@statutorytelemetry.com](mailto:joshua@statutorytelemetry.com)
 
