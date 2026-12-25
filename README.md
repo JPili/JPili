@@ -30,6 +30,7 @@ Zero-login consoles run on synthetic zero-PII fixtures across Cloudflare Workers
   - [tensorpass/aiconnect#7][pr-aiconnect] - PHP 8.3 / WordPress MCP HTML-to-text block-tag spacing fix (`plain_text()`, 12 PHP unit tests).
   - [dreamshiftdev/dreamshift#3158][pr-dreamshift] (co-authored from [#2530][pr-dreamshift-orig]) - Node.js Gmail reply fix keeping commas inside RFC 2047 encoded sender names as one recipient (`kit/lib/inboxsync.mjs`).
 - **Open (under review):**
+  - [elevenlabs/packages#1316][pr-elevenlabs] - TypeScript / Preact fix guarding blocked browser `localStorage` in `@elevenlabs/convai-widget-core` call start and terms acceptance (`conversation.tsx`, `terms.tsx`, 5 Playwright browser tests).
   - [open-finance-ai/financy#55][pr-financy] - Optional `idempotencyKey` support and header validation on local MCP draft tools.
   - [crawl4ai-cloud/crawl4ai-sdk#13][pr-crawl4ai] - Optional `Idempotency-Key` header support on `POST /tools/batch`.
 
@@ -78,6 +79,7 @@ Zero-login consoles run on synthetic zero-PII fixtures across Cloudflare Workers
 [pr-aiconnect]: https://github.com/tensorpass/aiconnect/pull/7
 [pr-dreamshift]: https://github.com/dreamshiftdev/dreamshift/pull/3158
 [pr-dreamshift-orig]: https://github.com/dreamshiftdev/dreamshift/pull/2530
+[pr-elevenlabs]: https://github.com/elevenlabs/packages/pull/1316
 [pr-financy]: https://github.com/open-finance-ai/financy/pull/55
 [pr-crawl4ai]: https://github.com/crawl4ai-cloud/crawl4ai-sdk/pull/13
 
